@@ -51,12 +51,17 @@ class Dictionary:
                 result.append(original_word)
         return result
 
-club: Club = Club()
-club.addPerson(prs1)
-club.addPerson(prs2)
-club.addPerson(prs3)
-print("sorted by id -> ", club.getAllSortedId())
-print("sorted by age, id -> ", club.getAllSortedAgeId())
-
-
-
+if __name__ == "__main__":
+    prs1: Person = Person(123, 25)
+    prs2: Person = Person(100, 40) 
+    prs3: Person = Person(50, 40)
+    print(f"prs1 > prs2 is {prs1 > prs2}")
+    print(f"{prs3} == Person(50, None) is {prs3 == Person(50, None)}")
+    
+    club: Club = Club()
+    club.addPerson(prs1)
+    club.addPerson(prs2)
+    club.addPerson(prs3)
+    print("sorted by id -> ", club.getAllSortedId())
+    print("sorted by age, id -> ", club.getAllSortedAgeId())
+    print("persons age 30-45 -> ", club.getPersonsByAge(30, 45))
