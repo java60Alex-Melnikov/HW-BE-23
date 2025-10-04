@@ -32,7 +32,25 @@ class Club:
                 break
             result.append(person)
         return result
+
+class Dictionary:
+    def __init__(self):
+        self.__words = {}  
     
+    def addWord(self, word: str):
+        word_lower = word.lower()
+        if word_lower in self.__words:
+            return  
+        self.__words[word_lower] = word
+    
+    def getWordsByPrefix(self, prefix: str) -> list[str]:
+        prefix_lower = prefix.lower()
+        result = []
+        for word_lower, original_word in self.__words.items():
+            if word_lower.startswith(prefix_lower):
+                result.append(original_word)
+        return result
+
 club: Club = Club()
 club.addPerson(prs1)
 club.addPerson(prs2)
